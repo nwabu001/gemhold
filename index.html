@@ -610,7 +610,7 @@ document.querySelectorAll('#gtabs button').forEach(b=>b.onclick=()=>{sfx('click'
 $('guideBtn').onclick=()=>openGuide();$('tipGuide').onclick=()=>openGuide('start');$('guideClose').onclick=()=>$('guide').classList.remove('on');
 $('guide').addEventListener('click',e=>{if(e.target.id==='guide')$('guide').classList.remove('on')});
 $('setBtn').onclick=()=>{initAudio();showModal(`<h2>Settings</h2><div style="margin-top:16px"><div class="set-row"><span>Sound effects</span><input type="range" min="0" max="1" step=".05" value="${S.set.sfx}" id="sSfx"></div><div class="set-row"><span>Music</span><input type="range" min="0" max="1" step=".05" value="${S.set.music}" id="sMus"></div><div class="set-row"><span>Progress saves automatically in this browser.</span><button class="btn" id="sReset" style="color:#ff9ea2">Reset</button></div></div><div class="mbtns"><button class="btn gold" onclick="closeModal()">Done</button></div>`);
-  $('sSfx').oninput=e=>{S.set.sfx=+e.target.value;applyVol();save()};$('sMus').oninput=e=>{S.set.music=+e.target.value;applyVol();save()};$('sReset').onclick=()=>{if(confirm('Erase your entire kingdom and start over? This cannot be undone.')){S=defSave();save();location.reload()}}};
+  $('sSfx').oninput=e=>{S.set.sfx=+e.target.value;applyVol();save()};$('sMus').oninput=e=>{S.set.music=+e.target.value;applyVol();save()};$('sReset').onclick=e=>{if(armConfirm(e.currentTarget,'Click again to erase')){S=defSave();save();location.reload()}}};
 function showModal(html){$('mbox').innerHTML=html;$('modal').classList.add('on');document.querySelectorAll('#mbox [data-ic]').forEach(c=>{const g=c.getContext('2d');drawIcon(g,c.dataset.ic,26,26,1.7)})}
 function closeModal(){$('modal').classList.remove('on')}
 window.closeModal=closeModal;
@@ -776,7 +776,8 @@ function battleEnd(win){if(!B||B.ended)return;B.over=true;B.ended=true;const cfg
   if($('bAgain'))$('bAgain').onclick=()=>{closeModal();exitBattle();go(cfg.type==='raid'?'raids':'campaign')};
   if($('bRetry'))$('bRetry').onclick=()=>{closeModal();exitBattle();if(cfg.type==='stage')startBattle({type:'stage',def:stageDef(d.n)});else go('raids')}}
 function exitBattle(){$('battle').classList.remove('on');B=null;dyingGems.length=0}
-$('fleeBtn').onclick=()=>{if(!B)return;if(confirm('Retreat from battle? '+(B.cfg.type==='raid'?'You will lose trophies.':'Progress in this battle is lost.'))){if(B.cfg.type==='raid'){S.trophies=Math.max(0,S.trophies-Math.round(B.cfg.rival.tro*.6));save()}exitBattle();go(view==='kingdom'?'kingdom':view)}};
+function armConfirm(btn,label){if(btn._arm){clearTimeout(btn._arm);btn._arm=0;btn.textContent=btn._orig;return true}btn._orig=btn.textContent;btn.textContent=label;btn._arm=setTimeout(()=>{btn.textContent=btn._orig;btn._arm=0},4000);return false}
+$('fleeBtn').onclick=e=>{if(!B)return;if(armConfirm(e.currentTarget,B.cfg.type==='raid'?'Click again (−trophies)':'Click again to retreat')){if(B.cfg.type==='raid'){S.trophies=Math.max(0,S.trophies-Math.round(B.cfg.rival.tro*.6));save()}exitBattle();go(view==='kingdom'?'kingdom':view)}};
 $('bGuide').onclick=()=>openGuide('battle');
 $('bSound').onclick=()=>{S.set.sfx=S.set.sfx>0?0:.7;S.set.music=S.set.sfx?.35:0;applyVol();save();$('bSound').textContent=S.set.sfx?'🔊':'🔇'};
 

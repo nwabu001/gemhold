@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opengame.io/schema/opengame.json",
+  "title": "Gemhold",
+  "tagline": "auto",
+  "description": "Match gems to power five heroes, besiege enemy fortresses with special-gem combos, and grow a floating kingdom on an endless, adaptive campaign.",
+  "genre": "auto",
+  "kind": "game",
+  "build": {
+    "output": "."
+  },
+  "controls": "auto",
+  "players": {
+    "mode": "single"
+  }
+}
