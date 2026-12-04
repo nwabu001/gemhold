@@ -1,6 +1,7 @@
 # Gemhold
 
-▶ **Play now:** https://gemhold.nsol-studio.workers.dev
+▶ **Play on OpenGame (Game Jam #1 entry):** https://opengame.io/g/n9zqsamsa3  
+▶ **Mirror:** https://gemhold.nsol-studio.workers.dev
 
 **Match. Build. Conquer.** A match-3 kingdom-siege game that runs in the browser.
 
