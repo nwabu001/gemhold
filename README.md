@@ -1,5 +1,7 @@
 # Gemhold
 
+▶ **Play now:** https://gemhold.nsol-studio.workers.dev
+
 **Match. Build. Conquer.** A match-3 kingdom-siege game that runs in the browser.
 
 - Match gems to power 5 heroes with unique skills
@@ -17,7 +19,10 @@ It's a single file with no build step and no dependencies. You can either:
 - serve the folder: `python -m http.server 8000`, then visit http://localhost:8000
 
 ## Deploy
-This is a static site. On Vercel or Cloudflare Pages, import the repo with **no build command** and **output directory `/`**.
+The game is hosted on Cloudflare Workers as a static site at https://gemhold.nsol-studio.workers.dev. To update it, run this from a folder that contains only `index.html`:
+```
+wrangler deploy --assets . --name gemhold --compatibility-date 2026-11-01
+```
 
 ## Rules compliance (OpenGame Game Jam #1)
 Plays in a desktop browser. No sign-in, payments, crypto or ads. Gems are only earned by playing. All art is drawn in code and all audio is synthesized with Web Audio. Saves use `localStorage`.
